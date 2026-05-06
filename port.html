@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+<title>Modern Portfolio</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+/* NAVBAR */
+header {
+  position: fixed;
+  width: 100%;
+  top: 0;
+  padding: 15px 40px;
+  display: flex;
+  justify-content: space-between;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+}
+
+nav a {
+  margin: 0 15px;
+  text-decoration: none;
+  color: white;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+nav a.active {
+  color: #00f7ff;
+}
+
+/* FULL PAGE SECTIONS */
+section {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10%;
+  transition: 0.5s;
+}
+
+/* DIFFERENT STYLES PER SECTION */
+#home { background: linear-gradient(135deg, #0f172a, #1e293b); color: white; }
+#about { background: linear-gradient(135deg, #020617, #0f172a); color: #38bdf8; }
+#projects { background: linear-gradient(135deg, #1e293b, #334155); }
+#contact { background: linear-gradient(135deg, #020617, #111827); }
+
+/* HERO */
+.hero-text {
+  max-width: 500px;
+}
+
+.hero-text h1 {
+  font-size: 3rem;
+}
+
+.hero-text span {
+  color: #00f7ff;
+}
+
+.hero-img img {
+  width: auto;
+  height: 420px;
+  max-width: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 5px solid #00f7ff;
+}
+
+/* PROJECT CARDS */
+.cards {
+  display: flex;
+  gap: 20px;
+}
+
+.card {
+  padding: 20px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: scale(1.1);
+}
+
+/* CONTACT */
+form {
+  display: flex;
+  flex-direction: column;
+  width: 300px;
+}
+
+input, textarea {
+  margin: 10px 0;
+  padding: 10px;
+  border: none;
+  border-radius: 5px;
+}
+
+/* RESPONSIVE */
+@media(max-width: 768px) {
+  section {
+    flex-direction: column;
+    text-align: center;
+    justify-content: center;
+  }
+
+  .hero-img {
+    margin-top: 20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2 style="color:white;">MyPortfolio</h2>
+  <nav>
+    <a href="#home" class="nav-link active">Home</a>
+    <a href="#about" class="nav-link">About</a>
+    <a href="#projects" class="nav-link">Projects</a>
+    <a href="#contact" class="nav-link">Contact</a>
+  </nav>
+</header>
+
+<!-- HOME -->
+<section id="home">
+  <div class="hero-text">
+    <h1>Hello, I'm <span>Impano arthur</span></h1>
+    <p>I build modern, dynamic websites.and am developerwith fully exparience of 2years in codding</p>
+  </div>
+  <div class="hero-img">
+    <img src="./DSC00811.jpg">
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div>
+    <h1>About Me</h1>
+    <p>I create smooth and responsive UI designs.</p>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div>
+    <h1>Projects</h1>
+    <div class="cards">
+      <div class="card">Project 1</div>
+      <div class="card">Project 2</div>
+      <div class="card">Project 3</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div>
+    <h1>Contact</h1>
+    <form>
+      <input placeholder="Name">
+      <input placeholder="Email">
+      <textarea placeholder="Message"></textarea>
+    </form>
+  </div>
+</section>
+
+<script>
+const links = document.querySelectorAll(".nav-link");
+
+window.addEventListener("scroll", () => {
+  let current = "";
+
+  document.querySelectorAll("section").forEach(section => {
+    const sectionTop = section.offsetTop;
+    if (pageYOffset >= sectionTop - 200) {
+      current = section.getAttribute("id");
+    }
+  });
+
+  links.forEach(link => {
+    link.classList.remove("active");
+    if (link.getAttribute("href") === "#" + current) {
+      link.classList.add("active");
+    }
+  });
+});
+</script>
+
+</body>
+</html>
